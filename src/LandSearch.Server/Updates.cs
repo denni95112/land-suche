@@ -21,7 +21,7 @@ public sealed class Updates(DataFolder folder, Mode mode, IConfiguration configu
 
     private sealed record Status(string? Installed, string? State, string? Message, string? Channel, double? ChangedAt, string? Available, string? Notes, string? Url);
 
-    private readonly string file = configuration["UpdateStatus"] ?? Path.Combine(OperatingSystem.IsWindows() ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Drohnen-Programme", "status") : "/var/lib/drohnen-programme/status", $"{Id}.json");
+    private readonly string file = configuration["UpdateStatus"] ?? Path.Combine(OperatingSystem.IsWindows() ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Drohnen-Programme", "Verwaltung", "status") : "/var/lib/drohnen-programme/status", $"{Id}.json");
     private string Wish => folder.File("update-wunsch");
 
     private Status? Read()
@@ -61,6 +61,10 @@ public sealed class Updates(DataFolder folder, Mode mode, IConfiguration configu
 
     /// <summary>Only a page on GitHub may become a link.</summary>
     private static string? Address(string? url) => url?.StartsWith("https://github.com/", StringComparison.Ordinal) == true ? url : null;
+
+    /// <summary>For the installer on the same computer, which asks again right before it stops the program. Nobody else needs to know it.</summary>
+    public static IResult Busy(HttpContext context, string? busy) =>
+        context.Connection.RemoteIpAddress is { } address && System.Net.IPAddress.IsLoopback(address) ? Results.Json(new { busy }) : Results.NotFound();
 
     /// <param name="busy">Why it must not be restarted right now, null if it may.</param>
     public void Ask(string? action, string? busy)

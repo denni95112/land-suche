@@ -27,6 +27,9 @@ public static class Api
 {
     public static readonly string Version = typeof(Api).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
 
+    /// <summary>Why the program must not be stopped right now, null if it may.</summary>
+    private static string? Busy(Database database) => database.First("SELECT COUNT(*) FROM search WHERE ended_at IS NULL", row => row.GetInt64(0)) == 0 ? null : "Es läuft eine Suche. Beende sie, bevor du aktualisierst.";
+
     public static void Map(WebApplication app)
     {
         var open = app.MapGroup("/api");
@@ -45,12 +48,14 @@ public static class Api
         });
         open.MapPost("/logout", (HttpContext context) => context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme));
 
+        open.MapGet("/beschaeftigt", (HttpContext context, Database database) => Updates.Busy(context, Busy(database)));
+
         var api = app.MapGroup("/api").RequireAuthorization();
         MapSearch(api);
         MapSettings(api);
         api.MapGet("/update", (Updates updates) => Results.Json(updates.View, Json.Options));
         // The restart takes a minute: never in the middle of an operation
-        api.MapPost("/update", (UpdateBody body, Updates updates, Database database) => updates.Ask(body.Action, database.First("SELECT COUNT(*) FROM search WHERE ended_at IS NULL", row => row.GetInt64(0)) == 0 ? null : "Es läuft eine Suche. Beende sie, bevor du aktualisierst."));
+        api.MapPost("/update", (UpdateBody body, Updates updates, Database database) => updates.Ask(body.Action, Busy(database)));
         api.MapFallback("{**path}", () => Results.Json(new { error = "Diese Abfrage gibt es nicht." }, statusCode: 404));
     }
 
