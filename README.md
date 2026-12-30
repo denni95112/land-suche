@@ -15,7 +15,7 @@ Suchhilfe für die Drohnengruppe: Wo wird eine vermisste Person an Land zuerst g
 
 - [Grundlagen: Zahlen, Quellen, Grenzen](docs/GRUNDLAGEN.md)
 
-> **Nur eine erste Einschätzung.** Die Entfernungen sind Statistik. Zwei von zehn Personen werden außerhalb der äußeren Linie gefunden. Es entscheidet die Einsatzleitung.
+> **Nur eine erste Einschätzung.** Die Entfernungen sind Statistik. Etwa die Hälfte der Personen wird außerhalb der gestrichelten Linie („danach“) gefunden, zwei von zehn auch außerhalb der gepunkteten. Es entscheidet die Einsatzleitung.
 
 ## Einstellungen
 | | Vorgabe |
