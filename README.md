@@ -24,7 +24,7 @@ Suchhilfe für die Drohnengruppe: Wo wird eine vermisste Person an Land zuerst g
 | Haltestellen suchen bis | 1.500 m |
 | Fahrplan | von Hand laden (285 MB, gilt etwa 30 Tage), auf Wunsch jede Woche von selbst |
 
-Karte der Gewässer und Fahrplan liegen auf dem Gerät. Ohne Internet fehlen nur die Kartenbilder im Hintergrund.
+Karte der Gewässer und (einmal geladen) der Fahrplan liegen auf dem Gerät. Ohne Internet fehlen dann nur die Kartenbilder im Hintergrund und die Verbindung zu UAV-BOS.
 
 ## Installieren
 Am einfachsten mit [drohnen-programme](https://github.com/denni95112/drohnen-programme): Dort wählst du aus, welche der vier Programme auf dem Rechner laufen sollen. Es richtet sie als Dienst ein und kümmert sich um Updates.

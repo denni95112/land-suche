@@ -14,6 +14,7 @@ pack() { # target, folder with the files for this system
     dotnet publish src/LandSearch.Server -c Release -r "$1" --self-contained -p:PublishSingleFile=true -p:DebugType=none -o "dist/$name"
     rm -f "dist/$name"/*.pdb "dist/$name/appsettings.Development.json" "dist/$name/web.config" "dist/$name"/*.staticwebassets.endpoints.json
     cp "packaging/$2"/* packaging/LIZENZEN.txt LICENSE "dist/$name/"
+    cp "$(dirname "$(readlink -f "$(command -v dotnet)")")/ThirdPartyNotices.txt" "dist/$name/DOTNET-HINWEISE.txt"
     echo "$VERSION" > "dist/$name/VERSION"
 }
 

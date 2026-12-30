@@ -6,7 +6,7 @@ Erste Version auf GitHub, als Beta zum Erproben mit mehreren Einheiten.
 
 ### Neu
 
-- **Updates:** Unter „Einstellungen“ steht, ob es eine neue Version gibt. Installiert wird nur auf Klick und nie während eines Einsatzes. Vorher werden die Daten gesichert, und startet die neue Version nicht, läuft die vorige weiter
+- **Updates:** Unter „Einstellungen“ steht, ob es eine neue Version gibt. Installiert wird nur auf Klick, und nicht, solange eine Suche läuft. Vorher werden die Daten gesichert, und startet die neue Version nicht, läuft die vorige weiter
 - Installieren mit [drohnen-programme](https://github.com/denni95112/drohnen-programme): alle vier Programme zur Auswahl
 - Pakete auch für gewöhnliche Linux-Rechner (x64)
 - „Über die App“ mit Autor, Kontakt und Lizenz, und dieses Changelog im Programm

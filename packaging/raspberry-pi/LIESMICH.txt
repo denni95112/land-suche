@@ -1,16 +1,23 @@
-Land-Suche für den Raspberry Pi (4 oder 5, 64-Bit)
-====================================================================
+Land-Suche für Raspberry Pi (4 oder 5, 64-Bit) und Linux-PC
+===========================================================
+
+Beta, noch nicht für den Einsatz: bitte bei Diensten und Übungen testen. Keine Garantie, dass es
+fehlerfrei läuft oder dass die Zahlen stimmen.
 
 Erprobung. Nur eine erste Einschätzung, kein amtliches Suchgebiet.
 Es entscheidet die Einsatzleitung.
 
-Einrichten (Raspberry Pi OS 64-Bit, Debian 12 oder neuer)
+Einfacher geht es mit https://github.com/denni95112/drohnen-programme, mit Auswahl und Updates auf Klick.
+Es übernimmt auch, was hier von Hand eingerichtet wurde, mit allen Daten.
+
+Von Hand einrichten (Raspberry Pi OS 64-Bit, Debian 12, Ubuntu 22.04 oder neuer)
+Auf dem Raspberry Pi die Datei mit linux-arm64 im Namen, auf einem PC die mit linux-x64:
     tar xzf landsuche-*-linux-arm64.tar.gz
     cd landsuche-*-linux-arm64
     sudo ./install.sh
 
 Danach im Browser die angezeigte Adresse öffnen, ein Passwort festlegen und unter "Einstellungen"
-den Fahrplan laden (285 MB, am besten im WLAN) und Adresse und Key von UAV-BOS eintragen. Das Programm startet ab jetzt mit dem Pi.
+den Fahrplan laden (285 MB, am besten im WLAN) und Adresse und Key von UAV-BOS eintragen. Das Programm startet ab jetzt mit dem Rechner.
 
 Aktualisieren: zuerst die alten Dateien löschen (rm -rf landsuche-*), dann die neue Version laden, entpacken und dort noch einmal sudo ./install.sh. Einstellungen und Suchen bleiben.
 Entfernen:     sudo ./install.sh --remove

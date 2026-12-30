@@ -1,10 +1,16 @@
 Land-Suche für Windows
 ========================================
 
+Beta, noch nicht für den Einsatz: bitte bei Diensten und Übungen testen. Keine Garantie, dass es
+fehlerfrei läuft oder dass die Zahlen stimmen.
+
 Erprobung. Nur eine erste Einschätzung, kein amtliches Suchgebiet.
 Es entscheidet die Einsatzleitung.
 
-Einrichten
+Einfacher geht es mit https://github.com/denni95112/drohnen-programme, mit Auswahl und Updates auf Klick.
+Es übernimmt auch, was hier von Hand eingerichtet wurde, mit allen Daten. Den Dienst vorher nicht entfernen.
+
+Von Hand einrichten
 1. Den ganzen Ordner an einen festen Platz kopieren, zum Beispiel C:\Landsuche
 2. "Dienst einrichten.bat" mit der rechten Maustaste anklicken, "Als Administrator ausführen".
    Das Programm startet dann immer mit Windows.
