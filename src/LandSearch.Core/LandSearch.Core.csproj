@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LandSearch.Core.Tests" />
+  </ItemGroup>
+  <!-- Water and woods of Germany, made by tools/karte -->
+  <ItemGroup>
+    <EmbeddedResource Include="deutschland.bin" LogicalName="deutschland.bin" />
+    <EmbeddedResource Include="grenze.json" LogicalName="grenze.json" />
+  </ItemGroup>
+</Project>

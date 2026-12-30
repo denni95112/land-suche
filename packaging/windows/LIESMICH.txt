@@ -1,0 +1,29 @@
+Land-Suche für Windows
+========================================
+
+Erprobung. Nur eine erste Einschätzung, kein amtliches Suchgebiet.
+Es entscheidet die Einsatzleitung.
+
+Einrichten
+1. Den ganzen Ordner an einen festen Platz kopieren, zum Beispiel C:\Landsuche
+2. "Dienst einrichten.bat" mit der rechten Maustaste anklicken, "Als Administrator ausführen".
+   Das Programm startet dann immer mit Windows.
+   Nur ausprobieren: "Starten.bat". Windows fragt beim ersten Mal nach der Firewall, dort "Zulassen" wählen.
+3. Im Browser http://localhost:5110 öffnen, ein Passwort festlegen und unter "Einstellungen"
+   den Fahrplan laden (285 MB, am besten im WLAN) und Adresse und Key von UAV-BOS eintragen.
+4. Andere Rechner, Tablets und Handys im selben Netz öffnen http://<Name dieses Rechners>:5110
+
+Windows warnt beim ersten Start vor einem unbekannten Herausgeber, weil das Programm nicht signiert ist:
+"Weitere Informationen", "Trotzdem ausführen".
+
+Aktualisieren
+1. Dienst beenden ("Dienst entfernen.bat") oder das Fenster schließen.
+2. Den Inhalt der neuen Version in denselben Ordner kopieren und Dateien ersetzen.
+   Der Ordner "daten" mit Einstellungen und Suchen bleibt dabei erhalten.
+   Hast du den Port geändert, ersetze appsettings.json nicht.
+3. "Dienst einrichten.bat" noch einmal ausführen.
+
+Sichern: den Ordner "daten" kopieren, während das Programm nicht läuft. Er enthält den Key von UAV-BOS.
+Vorführung: "Vorfuehrung starten.bat" zeigt eine erfundene Drohne und erfundene Buslinien.
+Anderer Port: in appsettings.json bei "Urls" ändern, danach "Dienst einrichten.bat" noch einmal ausführen.
+Fehlersuche: Das Protokoll steht in der Ereignisanzeige unter Windows-Protokolle, Anwendung (Quelle ".NET Runtime").

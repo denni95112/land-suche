@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LandSearch.Core/LandSearch.Core.csproj" />
+    <Project Path="src/LandSearch.Server/LandSearch.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LandSearch.Core.Tests/LandSearch.Core.Tests.csproj" />
+    <Project Path="tests/LandSearch.Server.Tests/LandSearch.Server.Tests.csproj" />
+  </Folder>
+</Solution>

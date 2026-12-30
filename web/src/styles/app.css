@@ -1,0 +1,140 @@
+/* Pages of this program. Colours and controls come from ui.css, which is shared with the other two projects */
+:root {
+    --rail: 98px;
+}
+
+/* ---- Navigation: narrow, the map needs the space ---- */
+.app-nav { position: fixed; inset: 0 auto 0 0; z-index: 1200; width: var(--rail); display: flex; flex-direction: column; gap: 4px; padding: 10px 6px; background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; }
+.app-nav .nav-item { flex-direction: column; justify-content: center; gap: 3px; min-height: 62px; padding: 4px 2px; font-size: 13px; line-height: 1.2; text-align: center; }
+.app-nav .icon { width: 24px; height: 24px; }
+.demo-note { margin: 0; padding: 7px 14px; background: var(--act-soft); color: var(--act); font-size: 15px; text-align: center; }
+.alarm-bar { position: sticky; top: 0; z-index: 1100; display: grid; gap: 8px; padding: 10px 14px; background: var(--ground); }
+.alarm-bar .btn { justify-content: flex-start; min-height: 52px; font-size: 18px; text-align: left; }
+.page-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px 0; }
+.page { max-width: 1240px; }
+.link { padding: 0; min-height: 32px; border: 0; background: none; color: var(--act); font-weight: 600; text-decoration: underline; }
+summary { min-height: 44px; display: list-item; align-content: center; font-weight: 600; cursor: pointer; }
+
+/* ---- Map: black on white stays visible on every ground, also in grey ---- */
+.map-frame { position: relative; display: grid; min-width: 0; }
+.map { min-height: 320px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sunken); }
+.map-fit { position: absolute; top: 10px; right: 10px; z-index: 1000; }
+.map-more { position: absolute; left: 50%; bottom: 28px; z-index: 1000; width: max-content; max-width: 88%; padding: 7px 14px; border: 2px solid #111; border-radius: var(--radius-s); background: #FFC400; color: #111; font-weight: 600; transform: translateX(-50%); }
+.map-more.map-old { top: 66px; bottom: auto; }
+.map-frame.choosing .map { cursor: crosshair; outline: 4px solid var(--act); outline-offset: -4px; }
+/* The search: one colour, the first part strong with a light edge */
+.zone-edge { stroke: #fff; stroke-opacity: .95; }
+.area-first { stroke: #5B2AB0; fill: #5B2AB0; fill-opacity: .22; }
+.area-then { stroke: #5B2AB0; stroke-dasharray: 11 9; fill: #5B2AB0; fill-opacity: .07; }
+.area-rest { stroke: #5B2AB0; stroke-dasharray: 2 8; stroke-linecap: round; fill: none; }
+.most { stroke: #111; stroke-width: 1.5px; stroke-dasharray: 12 6; stroke-opacity: .7; }
+/* Buses and trains */
+.way-edge { stroke: #fff; stroke-opacity: .85; fill: none; }
+.way-bus { stroke: #00796B; fill: none; }
+.way-rail { stroke: #111; fill: none; }
+.way-bus.open, .way-rail.open { stroke-dasharray: 3 7; }
+.map-stop { display: grid; place-items: center; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 2px solid #00693E; border-radius: 50%; background: #FFD500; color: #00693E; font: 700 12px var(--text); }
+.map-stop.open { opacity: .6; }
+.map-stop.small { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-color: #111; background: #fff; }
+.map-ride { display: grid; place-items: center; width: max-content; min-width: 26px; height: 24px; padding: 0 6px; border: 2px solid #fff; border-radius: 6px; background: #00796B; color: #fff; font: 700 13px var(--text); box-shadow: 0 0 0 2px #111; transform: translate(-50%, -50%); white-space: nowrap; }
+.map-ride.is-rail { background: #111; }
+.seen-radius { stroke: #111; stroke-width: 2px; stroke-dasharray: 2 6; fill: #111; fill-opacity: .06; }
+.map-seen { width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 4px solid #fff; border-radius: 50%; background: #5B2AB0; box-shadow: 0 0 0 2px #111; }
+.map-drone { width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid #fff; border-radius: 50%; background: #1F7DB8; box-shadow: 0 0 0 2px #111; }
+.map-drone.old { background: #6B7C87; }
+.map-name { padding: 1px 7px; border: 1px solid #111; color: #111; font: 600 14px var(--text); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.legend i { flex: none; width: 26px; height: 0; border-top: 6px solid #5B2AB0; }
+.legend .key-then { border-top: 4px dashed #5B2AB0; }
+.legend .key-rest { border-top: 4px dotted #5B2AB0; }
+.legend .key-most { border-top: 2px dashed var(--ink, currentColor); }
+.legend .key-bus { border-top-color: #00796B; }
+.legend .key-rail { border-top-color: #111; outline: 1px solid #fff; }
+:root[data-theme="dark"] .legend i:not(.key-most, .key-bus, .key-rail) { border-color: #A98BE8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .legend i:not(.key-most, .key-bus, .key-rail) { border-color: #A98BE8; } }
+
+/* ---- Search ---- */
+.result h1 { font-size: clamp(24px, 6vw, 31px); }
+.result .update { padding: 8px 12px; border-radius: var(--radius-s); background: var(--act-soft); font-variant-numeric: tabular-nums; }
+.result .update.old { background: var(--stop-soft); color: var(--stop); }
+.result .value { font-size: 19px; font-weight: 600; }
+.result ul { display: grid; gap: 7px; padding-left: 20px; }
+.choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.choice button.chip { justify-content: center; padding: 6px 8px; text-align: center; }
+.choice.ago { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.when { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; }
+.when-text { font-weight: 600; font-variant-numeric: tabular-nums; }
+.handover { min-height: 220px; font-size: 14px; }
+
+.places { position: relative; }
+.places ul { display: grid; margin: 4px 0 0; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius-s); list-style: none; }
+.places .link { min-height: 44px; text-align: left; }
+
+/* ---- Buses and trains ---- */
+.rides h2 { font-size: 21px; }
+.rides ol, .rides ul { padding: 0; list-style: none; }
+.running ul { display: grid; gap: 8px; margin: 4px 0 8px; }
+.running .on { display: block; font-variant-numeric: tabular-nums; }
+.line-text .still { justify-self: start; padding: 1px 8px; border-radius: 6px; background: var(--air-soft); color: var(--air); font-weight: 600; }
+.departures { display: flex; flex-wrap: wrap; gap: 6px; }
+.departures .chip { min-height: 44px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.lines { display: grid; }
+.lines > li { border-top: 1px solid var(--line); }
+.lines > li.chosen { background: var(--act-soft); }
+.line { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; min-height: 52px; padding: 9px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.line-text { display: grid; font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.line-text strong { font-size: 16px; }
+.line-text .coming { color: var(--muted); }
+.badge { justify-self: start; min-width: 44px; max-width: 62px; padding: 3px 5px; border-radius: 6px; background: #00796B; color: #fff; font-weight: 700; font-size: 14px; text-align: center; overflow-wrap: anywhere; }
+.badge.is-rail { background: #111; box-shadow: 0 0 0 1px #888; }
+.way { display: grid; gap: 6px; padding: 0 8px 12px 78px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.way ol { display: grid; gap: 3px; }
+.way .reached { color: var(--ink); font-weight: 600; }
+.near { display: grid; gap: 6px; font-size: 15px; }
+
+/* ---- Live ---- */
+/* Everything fits on the screen, only the column on the left scrolls */
+#app:has(.live-page) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.live-page { flex: 1; width: 100%; min-height: 0; max-width: none; padding: 12px; gap: 12px; }
+.live-stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 410px) minmax(0, 1fr); gap: 12px; }
+.live-side { display: grid; align-content: start; gap: 12px; min-width: 0; overflow-y: auto; }
+.live-others { display: grid; gap: 8px; }
+.live-others .btn { justify-content: flex-start; min-height: 52px; font-size: 18px; text-align: left; }
+.live-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.live-tabs .btn { flex-direction: column; align-items: flex-start; gap: 0; min-height: 56px; }
+.live-tabs .btn[aria-pressed="true"] { border-color: var(--act); box-shadow: inset 0 0 0 2px var(--act); }
+.live-tabs small { font-weight: 500; }
+.live-heart { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.change > summary { display: flex; align-items: center; min-height: 50px; padding: 4px 18px; }
+.change > .pad { border-top: 1px solid var(--line); }
+.with-button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+
+/* ---- Settings ---- */
+.settings { max-width: 860px; }
+.settings .cols { align-items: end; }
+.tests { display: grid; gap: 8px; padding: 0; list-style: none; }
+
+@media (max-width: 899px) {
+    .app-nav { inset: auto 0 0; width: auto; flex-direction: row; gap: 0; padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px)); border-right: 0; border-top: 1px solid var(--line); overflow: hidden; }
+    .app-nav .nav-item { flex: 1 1 0; min-width: 0; min-height: 56px; font-size: 12px; letter-spacing: -.01em; }
+}
+@media (max-width: 860px), (max-height: 560px) {
+    #app:has(.live-page) { height: auto; }
+    .live-side { overflow: visible; }
+    .live-stage .map { min-height: 420px; }
+}
+@media (max-width: 860px) {
+    .live-stage { grid-template-columns: minmax(0, 1fr); }
+    /* The first thing to do is a tap on the map */
+    .map-side { order: -1; }
+    .live-stage .map { min-height: 46vh; }
+}
+.map-side { min-height: 0; grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
+/* Must not scroll away, on a phone the result is longer than the screen */
+.notices { position: sticky; top: 0; z-index: 1100; display: grid; gap: 8px; }
+.map-side { scroll-margin-top: 8px; }
+
+/* ---- Updates ---- */
+.nav-new { padding: 1px 7px; border-radius: 9px; background: var(--act); color: var(--act-ink); font-size: 11px; font-weight: 700; }
+.update-notes { max-height: 260px; margin: 6px 0 0; overflow-y: auto; white-space: pre-wrap; font-size: 15px; }

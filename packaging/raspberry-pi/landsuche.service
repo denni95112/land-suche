@@ -1,0 +1,24 @@
+[Unit]
+Description=Land-Suche
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+User=landsuche
+Group=landsuche
+ExecStart=/opt/landsuche/Landsuche --data=/var/lib/landsuche
+# Anderer Port: Urls=http://*:8080 in /etc/default/landsuche
+EnvironmentFile=-/etc/default/landsuche
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/landsuche
+
+[Install]
+WantedBy=multi-user.target
