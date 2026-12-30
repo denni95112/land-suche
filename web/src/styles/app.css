@@ -138,3 +138,18 @@ summary { min-height: 44px; display: list-item; align-content: center; font-weig
 /* ---- Updates ---- */
 .nav-new { padding: 1px 7px; border-radius: 9px; background: var(--act); color: var(--act-ink); font-size: 11px; font-weight: 700; }
 .update-notes { max-height: 260px; margin: 6px 0 0; overflow-y: auto; white-space: pre-wrap; font-size: 15px; }
+
+/* ---- Über die App, Changelog ---- */
+.about, .changelog { max-width: 860px; }
+.about h2.list-head { font-size: 15px; }
+.contact { margin: 0; padding: 8px 18px; }
+.contact div { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; min-height: 44px; }
+.contact dt { color: var(--muted); }
+.contact dd { margin: 0; }
+.contact dd a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.about .prose { padding: 8px 0; color: var(--muted); font-size: 15px; }
+.changelog .list-head { align-items: baseline; }
+.changelog .list-head h2 { font-size: 18px; }
+.changelog .pad + .pad { padding-top: 0; }
+.changelog ul { max-width: 80ch; margin: 6px 0 0; padding-left: 20px; display: grid; gap: 5px; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 32px; }

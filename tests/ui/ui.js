@@ -272,7 +272,7 @@ async function until(name, check, seconds = 20) {
         for (const width of [360, 390, 820, 1280]) {
             await page.setViewportSize({ width, height: 800 });
             await wait(400);
-            for (const address of ['/', '/einstellungen']) {
+            for (const address of ['/', '/einstellungen', '/ueber', '/changelog']) {
                 await page.goto(base + address);
                 await wait(900);
                 const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

@@ -7,5 +7,5 @@ export default defineConfig({
     plugins: [vue()],
     build: { outDir: '../src/LandSearch.Server/wwwroot', emptyOutDir: true, target: ['chrome107', 'firefox104', 'safari16'], chunkSizeWarningLimit: 900 },
     // npm run dev: pages from here, data from the running program
-    server: { proxy: { '/api': server } }
+    server: { fs: { allow: ['..'] }, proxy: { '/api': server } }
 });

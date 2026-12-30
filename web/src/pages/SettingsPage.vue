@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { get, post, put, type Settings } from '../api';
+import SiteFooter from '../components/SiteFooter.vue';
 import UpdateCard from '../components/UpdateCard.vue';
 import { session } from '../session';
 import { message } from '../text';
@@ -127,4 +128,5 @@ async function logout() {
         </template>
         <p class="hint">Land-Suche {{ session.version }}. Karte, Gewässer und Wald: © OpenStreetMap-Mitwirkende, ODbL. Fahrplan: DELFI e.V. über gtfs.de, CC BY 4.0. Entfernungen: The U.K. Missing Person Behaviour Study, Centre for Search Research, 2011.</p>
     </main>
+    <SiteFooter />
 </template>

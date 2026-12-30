@@ -12,6 +12,8 @@ export const router = createRouter({
     routes: [
         { path: '/', component: SearchPage, meta: { title: 'Suche' } },
         { path: '/einstellungen', component: () => import('./pages/SettingsPage.vue'), meta: { title: 'Einstellungen' } },
+        { path: '/ueber', component: () => import('./pages/AboutPage.vue'), meta: { title: 'Über die App' } },
+        { path: '/changelog', component: () => import('./pages/ChangelogPage.vue'), meta: { title: 'Changelog' } },
         { path: '/anmelden', component: () => import('./pages/LoginPage.vue'), meta: { title: 'Anmelden', open: true } },
         { path: '/:rest(.*)', redirect: '/' }
     ]

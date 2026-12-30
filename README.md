@@ -28,8 +28,22 @@ Am einfachsten mit [drohnen-programme](https://github.com/denni95112/drohnen-pro
 
 Von Hand geht es auch: Paket unter „Releases“ laden, entpacken, `LIESMICH.txt` lesen. Danach im Browser `http://<Rechner>:5110` öffnen, ein Passwort festlegen und unter „Einstellungen“ Adresse und Key von UAV-BOS eintragen.
 
-## Ausprobieren
-Vorführung mit erfundener Drohne und erfundenen Bussen: `dotnet run --project src/LandSearch.Server -- --demo`, vorher einmal `npm ci && npm run build` in `web/`. Ein Tag wie `0.2.0-beta.1` baut auf GitHub die Pakete. Port 5110.
+## Für Entwickler
+.NET SDK 10 und Node ab 22.
+
+```sh
+cd web && npm ci && npm run build && cd ..          # Oberfläche nach src/LandSearch.Server/wwwroot
+dotnet run --project src/LandSearch.Server -- --demo    # Vorführung mit erfundener Drohne und erfundenen Bussen: http://localhost:5110
+dotnet test                                         # Rechnung und Server mit nachgebautem UAV-BOS
+node tests/ui/ui.js                                 # Oberfläche im Browser prüfen (Playwright)
+cd web && npm run dev                               # Oberfläche mit sofortiger Aktualisierung
+```
+
+`src/LandSearch.Core` rechnet Fußweg, Flächen und Verbindungen, `tools/karte` baut die Karte von Wasser und Wald.
+
+**Neue Version:** Nummer in `Directory.Build.props` erhöhen, Abschnitt mit „Neu“, „Geändert“, „Behoben“ in `CHANGELOG.md` ergänzen (steht auch im Programm und im Release), dann `git tag 0.2.0-beta.2` und den Tag pushen. GitHub testet, baut die Pakete und legt das Release an, mit `-beta` im Namen als Vorabversion.
+
+**Keine echten Einsatzdaten einchecken** und keine in Fehlermeldungen schreiben: Positionen, Namen und Zugänge bleiben außerhalb.
 
 ## Aufbau
 | Ordner | Inhalt |
