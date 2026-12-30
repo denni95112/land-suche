@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Beta: noch nicht für den Einsatz gedacht.** Bitte testet das Programm bei Diensten und Übungen. Es gibt keine Garantie, dass es fehlerfrei läuft oder dass die Zahlen stimmen.
+
 # Land-Suche
 
 Suchhilfe für die Drohnengruppe: Wo wird eine vermisste Person an Land zuerst gesucht, und mit welchem Bus oder Zug kann sie weggefahren sein? Für ganz Deutschland.
