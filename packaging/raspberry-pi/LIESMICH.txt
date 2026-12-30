@@ -19,10 +19,13 @@ Auf dem Raspberry Pi die Datei mit linux-arm64 im Namen, auf einem PC die mit li
 Danach im Browser die angezeigte Adresse öffnen, ein Passwort festlegen und unter "Einstellungen"
 den Fahrplan laden (285 MB, am besten im WLAN) und Adresse und Key von UAV-BOS eintragen. Das Programm startet ab jetzt mit dem Rechner.
 
-Aktualisieren: zuerst die alten Dateien löschen (rm -rf landsuche-*), dann die neue Version laden, entpacken und dort noch einmal sudo ./install.sh. Einstellungen und Suchen bleiben.
+Aktualisieren: zuerst die alten Dateien löschen (rm -rf landsuche-*-linux-*), dann die neue Version laden, entpacken
+               und dort noch einmal sudo ./install.sh. Einstellungen und Daten bleiben.
 Entfernen:     sudo ./install.sh --remove
 Protokoll:     sudo journalctl -u landsuche -n 50
-Sichern:       sudo systemctl stop landsuche, dann /var/lib/landsuche kopieren. Der Ordner enthält den Key von UAV-BOS.
-Zurückspielen: den Ordner nach /var/lib/landsuche kopieren, dann noch einmal sudo ./install.sh
+Sichern:       sudo systemctl stop landsuche, /var/lib/landsuche kopieren, danach sudo systemctl start landsuche.
+               Der Ordner enthält den Key von UAV-BOS.
+Zurückspielen: zuerst sudo systemctl stop landsuche, sonst überschreibt das laufende Programm die Sicherung.
+               Alles in /var/lib/landsuche löschen, die Sicherung hineinkopieren, dann noch einmal sudo ./install.sh
 Anderer Port:  Urls=http://*:8080 in /etc/default/landsuche, dann sudo systemctl restart landsuche
 Vorführung:    ./Landsuche --demo --urls=http://*:5111 zeigt eine erfundene Drohne und erfundene Buslinien.

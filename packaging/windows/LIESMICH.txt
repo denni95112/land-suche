@@ -29,7 +29,10 @@ Aktualisieren
    Hast du den Port geändert, ersetze appsettings.json nicht.
 3. "Dienst einrichten.bat" noch einmal ausführen.
 
-Sichern: den Ordner "daten" kopieren, während das Programm nicht läuft. Er enthält den Key von UAV-BOS.
+Sichern: "Dienst entfernen.bat" ausführen oder das Fenster schließen, den Ordner "daten" kopieren, danach
+   "Dienst einrichten.bat". Der Ordner enthält den Key von UAV-BOS.
+Zurückspielen: das Programm ebenso beenden, sonst überschreibt es die Sicherung. Den Ordner "daten" löschen,
+   die Sicherung dorthin kopieren, danach "Dienst einrichten.bat".
 Vorführung: "Vorfuehrung starten.bat" zeigt eine erfundene Drohne und erfundene Buslinien.
 Anderer Port: in appsettings.json bei "Urls" ändern, danach "Dienst einrichten.bat" noch einmal ausführen.
 Fehlersuche: Das Protokoll steht in der Ereignisanzeige unter Windows-Protokolle, Anwendung (Quelle ".NET Runtime").
